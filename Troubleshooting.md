@@ -54,9 +54,9 @@ fvm flutter gen-l10n
 
 The pubspec pins an exact Flutter version. Switch with `fvm use <version>` to the one in `environment.flutter`.
 
-## A release does not start after pushing a tag
+## A release does not start after merging the release pull request
 
-The tag must be `x.y.z+n`, equal the version in `pubspec.yaml`, and point at a commit on `main`. See [Release Process](Release-Process); use `bash scripts/distribution.sh` instead of tagging by hand.
+The merge commit title must start `chore(release): <version>` (squash merge uses the pull request title, so title it exactly as `scripts/release_prepare.sh` prints), `pubspec.yaml` must hold that version, and no tag for it may exist yet; otherwise the `prepare` job skips the run on purpose. See [Release Process](Release-Process). `scripts/release_prepare.sh` stops with "branch already exists" when an old local `release/<x.y.z>` branch is still there: delete it with `git branch -D`. Tagging by hand (`scripts/release_tag.sh`) is only the fallback.
 
 ## Lunar date differs from another app
 

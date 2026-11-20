@@ -28,11 +28,12 @@ The Settings row **Nhắc đúng giờ** shows which one applies and opens the s
 
 ## After a restart
 
-The plugin's boot receiver re-arms the alarms after the phone restarts, even if the app is never opened. This was checked on a Pixel 8: after a restart and the first unlock, 38 exact alarms were back and the app process had been started by the boot receiver.
+The plugin's boot receiver re-arms the alarms after the phone restarts, even if the app is never opened. This was checked on a Pixel 5: after a restart and the first unlock, 38 exact alarms were back and the app process had been started by the boot receiver.
 
 ## Known limits
 
 - A phone that kills background work aggressively (some manufacturers) may delay notifications; the exact alarm helps.
+- If the user force-stops the app, Android removes all its alarms; they come back the next time the app is opened. Revoking "Alarms and reminders" or the notification permission also removes them, and granting it again and returning to the app re-arms them.
 - On iOS the limit of 64 pending notifications applies; iOS is not built for now.
 - Android TV: how a TV shows notifications, and whether a TV in standby fires alarms, is unverified. See [Platform Notes](Platform-Notes).
 
