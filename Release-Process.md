@@ -18,7 +18,7 @@ GitHub builds and publishes only the **prod** flavor (Android now, iOS when an A
 - **`main`:** changes only through a pull request, squash merge only, the `check` job of CI must pass (it includes the SonarQube quality gate), no force push, no deletion, linear history. Required approvals is 0, because GitHub does not let you approve your own pull request. Auto-merge is on, so a pull request can merge by itself once `check` passes.
 - **Tags `[0-9]*`:** cannot be moved, deleted or force-pushed. Creating a tag is allowed, so the release workflow can still create one.
 
-Pull request titles must follow Conventional Commits (for example `fix(android): keep the notification icon`): squash merge uses the title as the commit on `main`, and the release notes are built from those titles.
+Pull request titles must follow Conventional Commits (for example `fix(android): keep the notification icon`): squash merge uses the title as the commit on `main`, and the release notes are built from those titles. The description of a new pull request is filled in from `.github/pull_request_template.md` (Summary, Changes, How it was checked, Notes); the release pull request is the exception, because the script writes its own.
 
 ## Cutting a release
 
@@ -26,7 +26,7 @@ A release is one command plus a merge. Merging the release pull request is what 
 
 1. Merge your work into `main` through pull requests.
 2. **Prepare:** on `main` run `bash scripts/release_prepare.sh` (add `--dry-run` to see every step without changing anything). It shows the current version and the changes since the last release, suggests a bump from the commit types (`Bump to X? (y/n)`), then `Go ahead? (y/n)`. It creates the branch `release/<x.y.z>`, sets `version:` in `pubspec.yaml` (the build number grows by one), commits `chore(release): <version>` and pushes the branch.
-3. **Pull request:** with the GitHub CLI (`gh`, signed in) the script opens the pull request and turns on auto-merge itself. Without `gh` it prints the link: open it, title it exactly `chore(release): <version>`, and press **Enable auto-merge** (Squash and merge).
+3. **Pull request:** with the GitHub CLI (`gh`, signed in) the script opens the pull request and turns on auto-merge itself. Without `gh` it prints a link with the title (`chore(release): <version>`, do not edit it) and a description already filled in: open it, press **Create pull request**, then **Enable auto-merge** (Squash and merge).
 4. When `check` passes the pull request merges by itself, and that merge starts **Distribute prod**. Delete the local `release/<x.y.z>` branch afterwards (`git branch -D release/<x.y.z>`), or the next release with the same name stops.
 5. `scripts/release_tag.sh` is only a fallback: the first release (when `pubspec.yaml` already holds the version, so there is no pull request) or a run that has to start again from a tag. It refuses unless the version on `origin/main` is higher than the last release, the tag does not exist, and the newest commit on `origin/main` is the release commit.
 
