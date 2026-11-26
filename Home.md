@@ -22,7 +22,7 @@ Google Calendar cannot do this: iCalendar recurrence has no lunar rule, so a lun
 - **Lunar engine:** our own pure-Dart package, Vietnamese rules (UTC+7), lunar years 1800 to 2199. See [Lunar Engine](Lunar-Engine).
 - **State and navigation:** Cubit (flutter_bloc) and GoRouter.
 - **Storage:** Drift (SQLite), with a stable UUID on every record so sync can be added later.
-- **Distribution:** merging a release pull request (made by `scripts/release_prepare.sh`) builds the prod flavor on GitHub, uploads it to Firebase App Distribution, tags `x.y.z+n` and publishes a GitHub Release. See [Release Process](Release-Process).
+- **Distribution:** merging a release pull request (made by `scripts/distribution/release/release_firebase.sh`) builds the prod flavor on GitHub, uploads it to Firebase App Distribution, tags `x.y.z+n` and publishes a GitHub Release. See [Release Process](Release-Process).
 
 ## Status and plans
 

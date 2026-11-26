@@ -18,7 +18,7 @@ git clone git@github.com:itachi1611/ever_moon.git
 cd ever_moon
 fvm install
 fvm flutter pub get
-bash scripts/setup_env.sh          # creates assets/env/.env.<flavor> from the .example files
+bash scripts/setup/setup_env.sh          # creates assets/env/.env.<flavor> from the .example files
 fvm flutter gen-l10n
 fvm dart run build_runner build --delete-conflicting-outputs
 ```
@@ -33,7 +33,7 @@ The Firebase configuration files are git-ignored and generated per machine:
 npm install -g firebase-tools
 firebase login
 fvm dart pub global activate flutterfire_cli
-bash scripts/config_firebase.sh     # both flavors; pass dev or prod for one
+bash scripts/setup/config_firebase.sh     # both flavors; pass dev or prod for one
 ```
 
 This writes `lib/firebase/<flavor>/firebase_options.dart`, `google-services.json` and `GoogleService-Info.plist`. The app must work without login.
@@ -44,7 +44,7 @@ This writes `lib/firebase/<flavor>/firebase_options.dart`, `google-services.json
 fvm flutter run --flavor dev  -t lib/main_dev.dart
 fvm flutter run --flavor prod -t lib/main_prod.dart
 fvm flutter build apk --flavor prod -t lib/main_prod.dart --release
-bash scripts/build.sh               # asks flavor and type (apk or aab), runs the fastlane lane
+bash scripts/utils/build.sh               # asks flavor and type (apk or aab), runs the fastlane lane
 ```
 
 Always pass `--flavor <env> -t lib/main_<env>.dart`. A `prod` release build needs `android/key.properties` and fails on purpose without it; see [Release Process](Release-Process).

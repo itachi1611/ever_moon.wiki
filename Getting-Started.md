@@ -10,7 +10,7 @@ Builds are sent to testers through **Firebase App Distribution**. You are added 
 2. Download the latest Evermoon build and install it. Android may ask you to allow installs from that source.
 3. Open Evermoon.
 
-Updates arrive the same way; install over the existing app and your data stays. The app is not on Google Play yet.
+Updates arrive the same way; install over the existing app and your data stays. The app is in testing on Google Play and not public yet; testers still install it through Firebase App Distribution.
 
 ## First launch
 

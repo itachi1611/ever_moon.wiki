@@ -56,7 +56,11 @@ The pubspec pins an exact Flutter version. Switch with `fvm use <version>` to th
 
 ## A release does not start after merging the release pull request
 
-The merge commit title must start `chore(release): <version>` (squash merge uses the pull request title, so title it exactly as `scripts/release_prepare.sh` prints), `pubspec.yaml` must hold that version, and no tag for it may exist yet; otherwise the `prepare` job skips the run on purpose. See [Release Process](Release-Process). `scripts/release_prepare.sh` stops with "branch already exists" when an old local `release/<x.y.z>` branch is still there: run `bash scripts/git_clean.sh` (or delete it with `git branch -D`). Tagging by hand (`scripts/release_tag.sh`) is only the fallback.
+The merge commit title must start `chore(release): <version>` (squash merge uses the pull request title, so title it exactly as `scripts/distribution/release/release_firebase.sh` prints), `pubspec.yaml` must hold that version, and no tag for it may exist yet; otherwise the `prepare` job skips the run on purpose. See [Release Process](Release-Process). `scripts/distribution/release/release_firebase.sh` stops with "branch already exists" when an old local `release/<x.y.z>` branch is still there: run `bash scripts/utils/git_helper.sh clean` (or delete it with `git branch -D`). Tagging by hand (`scripts/distribution/release/release_tag.sh`) is only the fallback.
+
+## Google Play says "Version code N has already been used"
+
+Play never reuses a version code. Raise the build number after the `+` in `version:` in `pubspec.yaml` (`1.0.0+2` instead of `1.0.0+1`), merge it through a pull request titled `chore(release): <version>`, then upload the new bundle. `release_firebase.sh` stops with "Nothing to release" when there are no commits since the last tag, so make this change by hand. See [Release Process](Release-Process).
 
 ## Lunar date differs from another app
 

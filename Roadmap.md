@@ -16,7 +16,7 @@ Riskiest assumption: do younger relatives really want to keep the anniversary ca
 - Local reminders per event, with exact-alarm handling
 - Upcoming list with countdown, and a calendar with year, month and week views
 - Offline first
-- Prod builds distributed to testers through Firebase App Distribution
+- Prod builds distributed to testers through Firebase App Distribution and Google Play Internal testing
 
 ## Next
 
@@ -24,7 +24,7 @@ Riskiest assumption: do younger relatives really want to keep the anniversary ca
 2. Have 3 to 5 relatives use the personal version.
 3. Optional login for backup and restore (Firebase auth). Stable ids, last write wins by `updatedAt`, deletes through `deletedAt`.
 4. Share card for one anniversary (a card or link through Zalo or similar; the receiver needs no account). Also the cheap demand test.
-5. Google Play internal track and TestFlight lanes, once the accounts exist.
+5. Google Play: the Internal track is live and Closed testing (Alpha, Vietnam) is in review. Production access needs 12 testers opted in for 14 continuous days, then an application in the Play Console. A TestFlight lane once the Apple account exists.
 
 ## Phase 2: family groups (not before the personal version is used)
 
